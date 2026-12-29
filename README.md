@@ -5,6 +5,7 @@
 **Klik ikon app di Dock untuk meminimize semua jendelanya, seperti di Windows.**
 
 <a href="https://github.com/Rilosupriyatno/DockMinimize/commits"><img alt="Commit terakhir" src="https://img.shields.io/github/last-commit/Rilosupriyatno/DockMinimize?style=for-the-badge"></a>
+<a href="LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/badge/lisensi-MIT-blue?style=for-the-badge"></a>
 
 **[Fitur](#fitur)** · **[Cara Kerja](#cara-kerja)** · **[Instalasi](#instalasi)** · **[Penggunaan](#penggunaan)** · **[Kontribusi](#kontribusi)**
 
@@ -17,6 +18,10 @@
 DockMinimize adalah utilitas kecil untuk macOS yang mengubah perilaku klik pada ikon Dock. Jika Anda mengklik ikon app yang sedang aktif di depan, semua jendela standarnya yang terlihat akan di-minimize. Klik berikutnya mengembalikan Dock ke perilaku bawaan.
 
 Aplikasi berjalan sebagai agen latar belakang tanpa ikon di Dock (`LSUIElement`).
+
+<p align="center">
+  <img src="docs/cara-kerja.svg" alt="Diagram cara kerja: klik ikon app aktif di Dock, semua jendelanya di-minimize, lalu Dock tidak me-restore" width="800">
+</p>
 
 ## Fitur
 
@@ -102,7 +107,9 @@ Kontribusi sangat diterima:
 
 ## Lisensi
 
-Dilisensikan di bawah [MIT License](LICENSE). © 2026 Rilosupriyatno.
+Proyek ini dilisensikan di bawah [MIT License](LICENSE). Anda bebas menggunakan, menyalin, mengubah, dan mendistribusikan kode ini, termasuk untuk keperluan komersial, selama teks lisensi dan pemberitahuan hak cipta disertakan.
+
+© 2026 Rilosupriyatno.
 
 <div align="center">
 
