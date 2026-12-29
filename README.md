@@ -102,7 +102,7 @@ Kontribusi sangat diterima:
 
 ## Lisensi
 
-© 2026 Rilosupriyatno. Hak cipta dilindungi.
+Dilisensikan di bawah [MIT License](LICENSE). © 2026 Rilosupriyatno.
 
 <div align="center">
 
