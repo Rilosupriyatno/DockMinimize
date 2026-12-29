@@ -4,20 +4,16 @@
 
 **Klik ikon app di Dock untuk meminimize semua jendelanya, seperti di Windows.**
 
-<a href="https://github.com/Rilosupriyatno/DockMinimize/commits"><img alt="Commit terakhir" src="https://img.shields.io/github/last-commit/Rilosupriyatno/DockMinimize?style=for-the-badge"></a>
+<a href="https://github.com/Rilosupriyatno/DockMinimize/releases/latest"><img alt="Rilis terbaru" src="https://img.shields.io/github/v/release/Rilosupriyatno/DockMinimize?style=for-the-badge"></a>
 <a href="LICENSE"><img alt="Lisensi MIT" src="https://img.shields.io/badge/lisensi-MIT-blue?style=for-the-badge"></a>
+<img alt="macOS 11 atau lebih baru" src="https://img.shields.io/badge/macOS-11%2B-lightgrey?style=for-the-badge">
+<img alt="Universal: Apple Silicon dan Intel" src="https://img.shields.io/badge/arsitektur-universal-success?style=for-the-badge">
 
-**[Fitur](#fitur)** · **[Cara Kerja](#cara-kerja)** · **[Instalasi](#instalasi)** · **[Penggunaan](#penggunaan)** · **[Kontribusi](#kontribusi)**
+**[Fitur](#fitur)** · **[Cara kerja](#cara-kerja)** · **[Unduh](#unduh)** · **[Build dari sumber](#build-dari-sumber)** · **[Izin Accessibility](#izin-accessibility)** · **[Kontribusi](#kontribusi)**
 
 </div>
 
----
-
-## Ringkasan
-
-DockMinimize adalah utilitas kecil untuk macOS yang mengubah perilaku klik pada ikon Dock. Jika Anda mengklik ikon app yang sedang aktif di depan, semua jendela standarnya yang terlihat akan di-minimize. Klik berikutnya mengembalikan Dock ke perilaku bawaan.
-
-Aplikasi berjalan sebagai agen latar belakang tanpa ikon di Dock (`LSUIElement`).
+DockMinimize adalah utilitas kecil untuk macOS. Saat Anda mengklik ikon app yang sedang aktif di Dock, semua jendela standarnya yang terlihat akan di-minimize. Klik berikutnya mengembalikan Dock ke perilaku bawaan.
 
 <p align="center">
   <img src="docs/cara-kerja.svg" alt="Diagram cara kerja: klik ikon app aktif di Dock, semua jendelanya di-minimize, lalu Dock tidak me-restore" width="800">
@@ -25,92 +21,80 @@ Aplikasi berjalan sebagai agen latar belakang tanpa ikon di Dock (`LSUIElement`)
 
 ## Fitur
 
-- Minimize semua jendela app aktif dengan satu klik pada ikon Dock.
-- Tidak mengubah perilaku Dock untuk app yang tidak sedang aktif.
-- Klik dengan tombol modifier (Command, Option, Control, Shift) tetap diteruskan ke sistem seperti biasa.
-- Berjalan tanpa jendela dan tanpa ikon di Dock.
-- Meminta izin Accessibility secara otomatis saat pertama dijalankan.
+- Minimize semua jendela standar app aktif dengan satu klik pada ikonnya di Dock.
+- App yang tidak sedang aktif tetap berperilaku seperti biasa: klik untuk membukanya.
+- Klik dengan tombol modifier (Command, Option, Control, Shift) diteruskan ke sistem tanpa diubah.
+- Berjalan di latar belakang tanpa ikon di Dock.
+- Meminta izin Accessibility saat pertama dijalankan.
+- Tanpa dependensi eksternal, ditulis dalam Swift dengan AppKit dan Accessibility API.
 
-## Cara Kerja
+## Cara kerja
 
 1. DockMinimize memasang *event tap* pada tombol kiri mouse (`CGEventTap`).
-2. Saat tombol ditekan, aplikasi memeriksa menggunakan Accessibility API apakah klik terjadi di ikon app pada Dock.
-3. Jika ikon tersebut adalah app yang sedang berada di depan, semua jendela standar yang belum di-minimize diset ke minimized melalui `AXUIElement`.
-4. Event tekan dan lepas pada klik itu ditelan, sehingga Dock tidak me-restore jendela yang baru saja di-minimize.
+2. Saat tombol ditekan, aplikasi memeriksa lewat Accessibility API apakah klik terjadi pada ikon app di Dock.
+3. Jika ikon itu milik app yang sedang berada di depan, semua jendela standar yang belum di-minimize diset ke minimized.
+4. Klik tersebut ditelan, sehingga Dock tidak me-restore jendela yang baru saja di-minimize.
 
-## Persyaratan
+Tidak ada data yang dikumpulkan atau dikirim ke luar perangkat.
 
-- macOS
-- Xcode Command Line Tools (menyediakan `swiftc`). Pasang dengan:
-
-  ```sh
-  xcode-select --install
-  ```
-
-- Izin **Accessibility** untuk DockMinimize (diminta saat pertama dijalankan).
-
-## Instalasi
-
-### Unduh
+## Unduh
 
 Unduh versi terbaru dari halaman **[Releases](https://github.com/Rilosupriyatno/DockMinimize/releases/latest)**:
 
-1. Unduh `DockMinimize-<versi>-arm64.zip`.
+1. Unduh `DockMinimize-<versi>-universal.zip`.
 2. Ekstrak, lalu pindahkan `DockMinimize.app` ke folder **Applications**.
-3. Buka aplikasinya. Karena belum dinotarisasi Apple, klik kanan → **Buka** → **Buka** pada dialog pertama.
-4. Beri izin Accessibility seperti dijelaskan di [Penggunaan](#penggunaan).
+3. Buka aplikasi. Karena belum dinotarisasi oleh Apple, macOS mungkin meminta konfirmasi: klik kanan `DockMinimize.app` → **Buka** → **Buka**.
+4. Beri izin Accessibility seperti dijelaskan di [Izin Accessibility](#izin-accessibility).
 
-> Rilis saat ini hanya untuk Mac Apple Silicon (arm64).
+Build universal berjalan di Mac Apple Silicon maupun Intel dengan macOS 11 atau lebih baru.
 
-### Bangun dari sumber
+## Build dari sumber
 
-Repositori ini berisi kode sumber. Bangun aplikasi dengan `build.sh`:
+Dibutuhkan Xcode Command Line Tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/Rilosupriyatno/DockMinimize.git
 cd DockMinimize
-./build.sh
+./build.sh                 # menghasilkan ~/Applications/DockMinimize.app
 ```
 
-Script akan menghasilkan `~/Applications/DockMinimize.app` dengan ikon, `Info.plist`, dan tanda tangan ad-hoc.
-
-Setelah build, jalankan aplikasi:
+Untuk menentukan lokasi output:
 
 ```sh
-open ~/Applications/DockMinimize.app
+./build.sh dist/DockMinimize.app
 ```
 
-## Penggunaan
+`build.sh` mengompilasi `main.swift` untuk arm64 dan x86_64, menggabungkannya dengan `lipo`, lalu menandatangani bundle secara ad-hoc.
 
-1. Jalankan `DockMinimize.app`.
-2. Jika diminta, buka **Pengaturan Sistem → Privasi & Keamanan → Accessibility** dan aktifkan DockMinimize.
-3. Buka beberapa jendela dari satu app, lalu klik ikon app tersebut di Dock saat app itu sedang aktif. Semua jendelanya akan di-minimize.
+## Izin Accessibility
 
-> Jika izin baru diberikan, aplikasi akan membuka ulang dirinya sendiri secara otomatis.
+DockMinimize membutuhkan izin **Accessibility** untuk membaca ikon Dock dan mengubah jendela app lain.
 
-### Menghentikan dan menghapus
+1. Buka **Pengaturan Sistem → Privasi & Keamanan → Accessibility**.
+2. Aktifkan **DockMinimize**.
+3. Jika aplikasi sudah berjalan sebelum izin diberikan, ia akan membuka ulang dirinya sendiri.
 
-- Hentikan: keluar dari proses `DockMinimize` melalui Activity Monitor.
-- Hapus: hentikan aplikasi, lalu jalankan:
+Catatan untuk build dari sumber: karena penandatanganan ad-hoc, macOS dapat mencabut izin setiap kali aplikasi dibangun ulang. Jika itu terjadi, hapus entri lama di daftar Accessibility, lalu berikan izin lagi.
 
-  ```sh
-  rm -rf ~/Applications/DockMinimize.app
-  ```
+## Batasan
 
-  Hapus juga entri DockMinimize di Pengaturan Sistem → Privasi & Keamanan → Accessibility.
+- Hanya jendela standar yang di-minimize. Panel, popup, dan dialog mengambang tidak disentuh.
+- Aplikasi tidak mengembalikan jendela yang sudah di-minimize. Klik ikon app seperti biasa untuk memunculkannya kembali.
+- Build belum dinotarisasi, sehingga perlu konfirmasi saat pertama dibuka.
 
-## Struktur Proyek
+## Struktur proyek
 
 | Berkas | Fungsi |
 | --- | --- |
-| `main.swift` | Logika utama: event tap, deteksi ikon Dock, dan minimize jendela. |
-| `icon.swift` | Generator ikon (PNG 1024×1024) untuk aplikasi. |
+| `main.swift` | Event tap, deteksi ikon Dock, dan minimize jendela. |
+| `icon.swift` | Generator ikon aplikasi (PNG 1024×1024). |
 | `AppIcon.icns` | Ikon aplikasi yang disalin ke bundle saat build. |
-| `build.sh` | Menyusun bundle `.app`, menyalin ikon, menulis `Info.plist`, dan melakukan codesign. |
+| `build.sh` | Membuat bundle `.app` universal, menyalin ikon, menulis `Info.plist`, dan menandatangani. |
+| `docs/cara-kerja.svg` | Ilustrasi cara kerja untuk README. |
 
 ## Kontribusi
 
-Kontribusi sangat diterima:
+Kontribusi diterima. Langkahnya:
 
 1. Fork repositori ini.
 2. Buat branch fitur: `git checkout -b fitur-baru`.
