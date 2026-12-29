@@ -51,6 +51,19 @@ Aplikasi berjalan sebagai agen latar belakang tanpa ikon di Dock (`LSUIElement`)
 
 ## Instalasi
 
+### Unduh
+
+Unduh versi terbaru dari halaman **[Releases](https://github.com/Rilosupriyatno/DockMinimize/releases/latest)**:
+
+1. Unduh `DockMinimize-<versi>-arm64.zip`.
+2. Ekstrak, lalu pindahkan `DockMinimize.app` ke folder **Applications**.
+3. Buka aplikasinya. Karena belum dinotarisasi Apple, klik kanan → **Buka** → **Buka** pada dialog pertama.
+4. Beri izin Accessibility seperti dijelaskan di [Penggunaan](#penggunaan).
+
+> Rilis saat ini hanya untuk Mac Apple Silicon (arm64).
+
+### Bangun dari sumber
+
 Repositori ini berisi kode sumber. Bangun aplikasi dengan `build.sh`:
 
 ```sh
