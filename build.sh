@@ -1,8 +1,9 @@
 #!/bin/zsh
-# Build DockMinimize.app ke ~/Applications
+# Build DockMinimize.app. Tujuan default ~/Applications; bisa diganti lewat argumen pertama.
 set -e
 cd "$(dirname "$0")"
-APP=~/Applications/DockMinimize.app
+APP=${1:-~/Applications/DockMinimize.app}
+rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp AppIcon.icns "$APP/Contents/Resources/"
 swiftc -O main.swift -o "$APP/Contents/MacOS/DockMinimize"
@@ -15,6 +16,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
   <key>CFBundleExecutable</key><string>DockMinimize</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleShortVersionString</key><string>1.0.0</string>
+  <key>CFBundleVersion</key><string>1</string>
   <key>LSUIElement</key><true/>
 </dict></plist>
 EOF
